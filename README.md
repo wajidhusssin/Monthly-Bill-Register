@@ -1,34 +1,25 @@
 # Monthly Bill Tracker
 
-A fresh, manual-entry monthly utility bill tracker for Render + PostgreSQL.
+A manual-entry monthly property utility register built with React, Vite, Express and PostgreSQL.
 
 ## Features
-- Add property names and account numbers manually.
-- Built-in bill types: Sewerage, FEWA, Etisalat and Du.
-- Add any custom bill type.
-- Direct payment website links, with optional custom URL.
-- Monthly statuses: Paid, Unpaid, No Bill, Rented, Sold, Not Applicable.
-- Save amount and paid date per month; past months are preserved.
-- Search, status filtering, dashboard totals and print-to-PDF.
+- Add property names and utility account numbers manually.
+- Built-in Sewerage, FEWA, Etisalat and Du bill types, plus custom types.
+- Optional direct payment website per account.
+- Monthly statuses: Paid, Unpaid, No Bill, Rented, Sold and Not Applicable.
+- Monthly amount and paid date; historical months remain separate.
+- Dashboard totals, search, status filter and print/save as PDF.
 
-## Run locally
-1. Install Node.js 20+.
-2. Create a PostgreSQL database.
-3. Copy `.env.example` to `.env` and set `DATABASE_URL`.
-4. Run `npm install`.
-5. Run `npm run dev`.
-6. Open http://localhost:5173.
+## Render deployment
+- Build command: `yarn install && yarn build`
+- Start command: `yarn start`
+- Add `DATABASE_URL` in the Render service environment, pointing to a PostgreSQL database.
+- Optional: `PORT` (Render supplies this automatically).
 
-## Deploy on Render
-1. Push this project to a GitHub repository.
-2. In Render, create a **Web Service** from that repository.
-3. Runtime: Node.
-4. Build command: `npm install && npm run build`
-5. Start command: `npm start`
-6. Add `DATABASE_URL` as an environment variable, using a Render PostgreSQL database or another PostgreSQL provider.
-7. Deploy.
+The server creates the required PostgreSQL tables on startup. The app does not use local file storage. No payment-card details or utility passwords are requested or stored.
 
-The server creates its tables automatically at startup. Use a persistent PostgreSQL database; do not rely on a local SQLite/file database on Render.
+## Important security note
+This is an initial single-workspace MVP and has no user login or role management. Do not expose sensitive property/account data publicly until authentication and access controls are added. Use HTTPS and restrict access to the Render service.
 
-## Important
-This is an initial single-workspace MVP. It does not yet include user login, staff roles, receipt uploads, or automated reminders. Add authentication before exposing sensitive property/account data publicly. No utility account passwords or bank-card details are stored.
+## Local development
+Copy `.env.example` to `.env`, set `DATABASE_URL`, then run `yarn install`, `yarn dev`. Open http://localhost:5173.
